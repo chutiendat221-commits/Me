@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giới thiệu bản thân</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --ink: #2b2b2b;
+    --muted: #6b6b6b;
+    --accent: #3d6b5c;
+    --accent-light: #e6efe9;
+    --border: #e2e0da;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .page { width: 100%; max-width: 640px; }
+
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+
+  p.subtitle { color: var(--muted); margin-top: 0; margin-bottom: 28px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 { font-size: 1.05rem; margin: 0 0 16px 0; color: var(--accent); }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+  label:first-of-type { margin-top: 0; }
+
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fdfdfc;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  .hobby-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+  .hobby-list label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    margin: 0;
+    font-size: 0.9rem;
+    background: var(--accent-light);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  .hobby-list input { width: auto; }
+
+  button {
+    margin-top: 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    width: 100%;
+  }
+  button:hover { background: #2f5548; }
+
+  #error-msg { color: #b23b3b; font-size: 0.85rem; margin-top: 10px; display: none; }
+
+  #result-card { display: none; }
+  #result-card.show { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  #result-name { font-size: 1.2rem; margin: 0 0 4px 0; }
+  #result-age { color: var(--muted); margin: 0 0 16px 0; font-size: 0.9rem; }
+
+  .result-row { display: flex; gap: 8px; margin-bottom: 8px; font-size: 0.92rem; }
+  .result-row .icon { width: 20px; }
+
+  #result-hobbies { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  #result-hobbies span {
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Bài tập: Trang giới thiệu bản thân</h1>
+  <p class="subtitle">Nhập thông tin bên dưới, sau đó bấm "Tạo thẻ giới thiệu" để xem kết quả bằng JavaScript.</p>
+
+  <div class="card">
+    <h2>Thông tin của bạn</h2>
+
+    <label for="name">Họ và tên</label>
+    <input type="text" id="name" placeholder="Ví dụ: Nguyễn Văn A">
+
+    <label for="age">Tuổi</label>
+    <input type="number" id="age" placeholder="Ví dụ: 20">
+
+    <label for="city">Thành phố</label>
+    <input type="text" id="city" placeholder="Ví dụ: Hà Nội">
+
+    <label for="job">Nghề nghiệp / Đang học gì</label>
+    <input type="text" id="job" placeholder="Ví dụ: Sinh viên CNTT">
+
+    <label>Sở thích</label>
+    <div class="hobby-list">
+      <label><input type="checkbox" value="Đọc sách"> Đọc sách</label>
+      <label><input type="checkbox" value="Du lịch"> Du lịch</label>
+      <label><input type="checkbox" value="Chơi game"> Chơi game</label>
+      <label><input type="checkbox" value="Nấu ăn"> Nấu ăn</label>
+      <label><input type="checkbox" value="Thể thao"> Thể thao</label>
+      <label><input type="checkbox" value="Âm nhạc"> Âm nhạc</label>
+    </div>
+
+    <label for="bio">Vài dòng giới thiệu</label>
+    <textarea id="bio" placeholder="Viết một chút về bản thân bạn..."></textarea>
+
+    <button onclick="createIntroCard()">Tạo thẻ giới thiệu</button>
+    <p id="error-msg">Vui lòng nhập ít nhất Họ tên và Tuổi.</p>
+  </div>
+
+  <div class="card" id="result-card">
+    <h2>Xem trước</h2>
+    <div class="avatar" id="result-avatar">?</div>
+    <p id="result-name"></p>
+    <p id="result-age"></p>
+    <div class="result-row"><span class="icon">📍</span><span id="result-city"></span></div>
+    <div class="result-row"><span class="icon">💼</span><span id="result-job"></span></div>
+    <div class="result-row"><span class="icon">📝</span><span id="result-bio"></span></div>
+    <div id="result-hobbies"></div>
+  </div>
+</div>
+
+<script>
+function createIntroCard() {
+  const name = document.getElementById('name').value.trim();
+  const age = document.getElementById('age').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const job = document.getElementById('job').value.trim();
+  const bio = document.getElementById('bio').value.trim();
+
+  const errorMsg = document.getElementById('error-msg');
+  const resultCard = document.getElementById('result-card');
+
+  // Kiểm tra dữ liệu bắt buộc
+  if (name === '' || age === '') {
+    errorMsg.style.display = 'block';
+    resultCard.classList.remove('show');
+    return;
+  }
+  errorMsg.style.display = 'none';
+
+  // Lấy danh sách sở thích đã chọn
+  const checkboxes = document.querySelectorAll('.hobby-list input[type="checkbox"]:checked');
+  const hobbies = Array.from(checkboxes).map(cb => cb.value);
+
+  // Điền dữ liệu vào thẻ kết quả
+  document.getElementById('result-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('result-name').textContent = name;
+  document.getElementById('result-age').textContent = age + ' tuổi';
+  document.getElementById('result-city').textContent = city || 'Chưa cập nhật';
+  document.getElementById('result-job').textContent = job || 'Chưa cập nhật';
+  document.getElementById('result-bio').textContent = bio || 'Chưa có mô tả';
+
+  const hobbiesContainer = document.getElementById('result-hobbies');
+  hobbiesContainer.innerHTML = '';
+  if (hobbies.length === 0) {
+    hobbiesContainer.innerHTML = '<span>Chưa chọn sở thích</span>';
+  } else {
+    hobbies.forEach(h => {
+      const span = document.createElement('span');
+      span.textContent = h;
+      hobbiesContainer.appendChild(span);
+    });
+  }
+
+  resultCard.classList.add('show');
+  resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
